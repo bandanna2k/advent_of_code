@@ -4,6 +4,8 @@ import dnt.maths.problems600.problem655.Constants;
 import dnt.maths.problems600.problem655.ReverseDigits;
 import dnt.maths.problems600.problem655.byQuarters.ModuliCalculator;
 
+import java.time.Instant;
+
 /**
  * Class to get modulus for outer values of large numbers.
  * E.g. Split a large number into 4 quarters and name them
@@ -17,17 +19,24 @@ public class ModuliCalculatorCombined implements ModuliCalculator
     private final int[] moduli;
     private final int digitCount;
 
-    public static ModuliCalculatorCombined create(ModuliCalculator calcLeft, ModuliCalculator calcRight) {
+    public static ModuliCalculatorCombined create(
+            ModuliCalculator calcLeft,
+            ModuliCalculator calcRight)
+    {
         assert calcLeft.getDigitCount() == calcRight.getDigitCount();
-        int digitCount = calcLeft.getDigitCount();
-        ModuliCalculatorCombined combined = new ModuliCalculatorCombined(digitCount);
+        final int digitCount = calcLeft.getDigitCount();
+        final ModuliCalculatorCombined combined = new ModuliCalculatorCombined(digitCount);
 
-        ReverseDigits reverseDigits = ReverseDigits.getReverseDigits(digitCount);
-        for (int left = 0; left < combined.size(); left++)
+        final ReverseDigits reverseDigits = ReverseDigits.getReverseDigits(digitCount);
+        final int size = combined.size();
+
+        System.out.println(Instant.now() + "\tStart: Merging moduli");
+        for (int left = 0; left < size; left++)
         {
-            int right = reverseDigits.reverseDigits[left];
+            final int right = reverseDigits.reverseDigits[left];
             combined.moduli[left] = (calcLeft.get(left) + calcRight.get(right)) % Constants.INT_BD10000019;
         }
+        System.out.println(Instant.now() + "\tEnd: Merging moduli");
         return combined;
     }
     private ModuliCalculatorCombined(int digitCount)

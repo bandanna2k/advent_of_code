@@ -20,7 +20,7 @@ public class ModuliFor8Digits implements ModuliCalculator
 
     public ModuliFor8Digits(int charsFrom, int intDivisor)
     {
-        System.out.printf("INFO:Start creating moduli class for chars %d to %d.\n", charsFrom, charsFrom + 7);
+        System.out.printf("INFO: Start creating moduli class for chars %d to %d.\n", charsFrom, charsFrom + 7);
 
         BigDecimal bigA = createFirstBigDecimal(charsFrom);
         BigDecimal bigModA = bigA.remainder(new BigDecimal(intDivisor));
@@ -36,7 +36,7 @@ public class ModuliFor8Digits implements ModuliCalculator
             intModA = (intModA + intModAIncrement);
             intModA = intModA % intDivisor;
         }
-        System.out.print("INFO:Finished creating moduli class.\n");
+        System.out.print("INFO: Finished creating moduli class.\n");
     }
 
     public int get(int i)

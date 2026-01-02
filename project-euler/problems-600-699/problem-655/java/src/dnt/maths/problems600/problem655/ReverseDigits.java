@@ -29,8 +29,8 @@ public class ReverseDigits
     private static int[] getNewReverseDigits(int number)
     {
         System.out.printf(Instant.now() + " Start:\tReversing digits for %d.%n", number);
-        int power = (int) Math.pow(10, number);
-        int[] reverseDigits = new int[power];
+        final int power = (int) Math.pow(10, number);
+        final int[] reverseDigits = new int[power];
         for (int i = 0; i < power; i++)
         {
             reverseDigits[i] = reverseDigits(i, number);
@@ -43,7 +43,7 @@ public class ReverseDigits
         return reverseDigits(n, 8);
     }
     private static int reverseDigits(int n, int padTo) {
-        String string = padLeft(String.valueOf(n), padTo);
+        final String string = padLeft(String.valueOf(n), padTo);
         String reversed = "";
         for (int i = string.length() - 1; i >= 0; i--) {
             // Append each character to the new string in reverse order
