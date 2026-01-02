@@ -1,13 +1,10 @@
 package dnt.maths.problems600.problem655;
 
-import dnt.common.BigDecimalUtils;
 import dnt.maths.problems600.problem655.byQuarters.ModuliCalculator;
 import dnt.maths.problems600.problem655.byQuarters.ModuliCalculatorImpl;
-import dnt.maths.problems600.problem655.byQuarters.year2025.ModuliCalculatorCombined;
-import dnt.maths.problems600.problem655.byQuarters.year2025.PalindromeExtractorCombinedEven;
+import dnt.maths.problems600.problem655.year2025.ModuliCalculatorCombined;
+import dnt.maths.problems600.problem655.year2025.PalindromeExtractorCombinedEven;
 import org.junit.Test;
-
-import java.math.BigDecimal;
 
 import static dnt.maths.problems600.problem655.Constants.BD10000019;
 import static org.assertj.core.api.Assertions.assertThat;

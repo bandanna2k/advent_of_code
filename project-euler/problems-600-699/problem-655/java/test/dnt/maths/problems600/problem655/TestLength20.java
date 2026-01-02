@@ -4,7 +4,6 @@ import dnt.maths.problems600.problem655.byQuarters.ModuliCalculator;
 import dnt.maths.problems600.problem655.byQuarters.ModuliCalculatorImpl;
 import dnt.maths.problems600.problem655.byQuarters.PalindromeExtractor;
 import dnt.maths.problems600.problem655.byQuarters.PalindromeExtractorEven;
-import dnt.maths.problems600.problem655.byQuarters.year2025.PalindromeExtractorMultiThreadedEven;
 import org.junit.Test;
 
 import java.math.BigDecimal;

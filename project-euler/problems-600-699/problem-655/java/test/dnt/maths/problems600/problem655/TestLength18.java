@@ -1,14 +1,12 @@
 package dnt.maths.problems600.problem655;
 
 import dnt.maths.problems600.problem655.byQuarters.*;
-import dnt.maths.problems600.problem655.byQuarters.year2025.ModuliCalculatorCombined;
-import dnt.maths.problems600.problem655.byQuarters.year2025.PalindromeExtractorCombinedEven;
-import dnt.maths.problems600.problem655.byQuarters.year2025.PalindromeExtractorMultiThreadedEven;
+import dnt.maths.problems600.problem655.year2025.ModuliCalculatorCombined;
+import dnt.maths.problems600.problem655.year2025.PalindromeExtractorCombinedEven;
 import org.junit.Test;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import static dnt.maths.problems600.problem655.Constants.BD10000019;
 import static org.assertj.core.api.Assertions.assertThat;

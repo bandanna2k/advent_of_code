@@ -1,4 +1,4 @@
-package dnt.maths.problems600.problem655.byQuarters.year2025;
+package dnt.maths.problems600.problem655.year2025;
 
 import dnt.maths.problems600.problem655.ReverseDigits;
 import dnt.maths.problems600.problem655.byQuarters.ModuliCalculator;
