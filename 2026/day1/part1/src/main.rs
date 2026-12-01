@@ -11,6 +11,7 @@ pub struct Record {
 fn main() {
     // Read file + add to list
     let contents: String = fs::read_to_string("part1.txt").expect("Should have been able to read the file");
+//    let contents: String = fs::read_to_string("example1.txt").expect("Should have been able to read the file");
     let lines = contents.split('\n');
 
     // Populate list
@@ -35,7 +36,7 @@ fn main() {
     let mut records: Vec<Record> = id_to_record.values().cloned().collect();
 
     // Sort map by count
-    records.sort_by_key(|r| 0-r.count);
+    records.sort_by_key(|r| r.count);
     for record in &records {
         println!("{:?}", record);
     }
