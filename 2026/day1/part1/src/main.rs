@@ -1,9 +1,11 @@
 use std::fs;
+use std::collections::HashMap;
 
 #[derive(Debug)]
+#[derive(Clone)]
 pub struct Record {
     pub id: i32,
-    pub count: f64,
+    pub count: i64,
 }
 
 fn main() {
@@ -12,23 +14,32 @@ fn main() {
     let lines = contents.split('\n');
 
     // Populate list
-    let mut records = Vec::new();
+    let mut id_to_record: HashMap<i32, Record> = HashMap::new();
     for line in lines {
         let line_id: i32 = line.parse::<i32>().unwrap();
-        let record = Record {
-            id: line_id,
-            count: 0.0,
-        };
-        records.push(record);
+
+        let record = id_to_record
+            .entry(line_id)
+            .or_insert(Record {
+                id: line_id,
+                count: 0 });
+        record.count += 1;
     }
 
-    for record in records {
-        println!("{:?}", record);
+    for (_, v) in &id_to_record {
+        println!("{:?}", v);
     }
+    println!();
+
+    // Map to list
+    let mut records: Vec<Record> = id_to_record.values().cloned().collect();
 
     // Sort map by count
+    records.sort_by_key(|r| 0-r.count);
+    for record in &records {
+        println!("{:?}", record);
+    }
+    println!();
 
-
-
-    // Multiply highest counts by each other
+    println!("Answer: {}", records[0].id * records[1].id * records[2].id);
 }
